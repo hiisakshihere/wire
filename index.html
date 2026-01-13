@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>WireWise - Damaged Wire Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <style>/* ====== GLOBAL STYLES ====== */
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin: 0;
+  color: #333;
+}
+
+/* ====== CARD ====== */
+.card {
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  width: 360px;
+  text-align: center;
+  transition: all 0.3s ease-in-out;
+  animation: fadeIn 0.7s ease-in-out;
+}
+
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.card h2 {
+  color: #007bff;
+  font-size: 26px;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+/* ====== INPUTS ====== */
+input[type="text"], input[type="file"] {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+input[type="text"]:focus, input[type="file"]:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+}
+
+/* ====== BUTTONS ====== */
+button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #0056b3, #0088ff);
+  box-shadow: 0 7px 20px rgba(0, 123, 255, 0.5);
+}
+
+/* ====== RESULT SECTION ====== */
+#result {
+  margin-top: 20px;
+  background: #f1f8ff;
+  border-radius: 10px;
+  padding: 15px;
+  font-size: 16px;
+  animation: popIn 0.6s ease-in-out;
+  box-shadow: inset 0 0 10px rgba(255, 242, 0, 0.2);
+}
+
+/* ====== IMAGE PREVIEW ====== */
+#imagePreview {
+  width: 100%;
+  margin-top: 15px;
+  border-radius: 10px;
+  display: none;
+}
+
+/* ====== ANIMATIONS ====== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ====== AI ADVICE ====== */
+#aiAdvice {
+  background: linear-gradient(135deg, #ffe259, #ffa751);
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 8px;
+  color: #333;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(255, 165, 81, 0.3);
+  animation: popIn 0.6s ease-in-out;
+}
+
+/* ====== FOOTER ====== */
+footer {
+  margin-top: 20px;
+  color: white;
+  font-size: 14px;
+  opacity: 0.8;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚡ WireWise - Smart Wire Diagnosis</h1>
+
+    <div id="quiz-section">
+      <h2>📋 Device Information</h2>
+      <label>1️⃣ Device Name:</label>
+      <input type="text" id="deviceName" placeholder="e.g., Charger Cable">
+
+      <label>2️⃣ How long have you been using it?</label>
+      <input type="text" id="usageTime" placeholder="e.g., 1 year">
+
+      <label>3️⃣ Since when is the problem occurring?</label>
+      <input type="text" id="problemDuration" placeholder="e.g., 2 weeks">
+
+      <button id="nextBtn">Next</button>
+    </div>
+
+    <div id="upload-section" style="display:none;">
+      <h2>📸 Upload Wire Image</h2>
+      <input type="file" id="imageUpload" accept="image/*">
+      <button id="analyzeBtn">Analyze</button>
+    </div>
+
+    <div id="result-section" style="display:none;">
+      <div class="result-card">
+        <h2>🔍 Analysis Result</h2>
+        <p><strong>Device:</strong> <span id="resultDevice"></span></p>
+        <p><strong>Condition:</strong> <span id="prediction"></span></p>
+        <p><strong>Confidence:</strong> <span id="confidence"></span>%</p>
+        <p><strong>Recommended Action:</strong></p>
+         <p id="action"></p>
+         <p><a href="tel:+4733378901">call Electrician</a></p>
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>
